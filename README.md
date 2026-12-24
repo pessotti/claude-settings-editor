@@ -48,3 +48,7 @@ REFERENCE_MD=/caminho/settings-reference.md cargo test -- --ignored --nocapture
 - `src-tauri/src/files.rs`: leitura, aplicação das alterações, backup e gravação.
 - `src-tauri/src/main.rs`: comandos Tauri.
 - `ui/`: interface em HTML, CSS e JavaScript, sem etapa de build.
+
+## Licença
+
+[MIT](LICENSE).
