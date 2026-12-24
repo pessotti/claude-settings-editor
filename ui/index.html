@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Settings Editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <select id="file" title="Arquivo em edição"></select>
+  <button id="addProject" type="button" title="Adicionar os arquivos .claude/settings.json e settings.local.json de um projeto">Projeto…</button>
+  <button id="removeProject" type="button" hidden title="Tira este projeto da lista do app; nenhum arquivo é apagado">Tirar da lista</button>
+  <input id="search" type="search" placeholder="Buscar chave, descrição ou tipo (⌘F)" autocomplete="off" spellcheck="false">
+  <select id="filter" title="Filtrar chaves">
+    <option value="all">Todas</option>
+    <option value="set">Definidas no arquivo</option>
+    <option value="changed">Alteradas</option>
+  </select>
+  <label class="check" title="Mostra também as chaves que não têm efeito no tipo de arquivo aberto (por exemplo, só de managed settings)"><input id="showOut" type="checkbox"> Fora do escopo</label>
+  <span class="grow"></span>
+  <button id="toggleJson" type="button">JSON</button>
+  <button id="revert" type="button" disabled>Descartar</button>
+  <button id="save" type="button" class="primary" disabled>Salvar</button>
+</header>
+<div id="notices"></div>
+<main>
+  <nav id="sections" aria-label="Seções"></nav>
+  <section id="list" aria-label="Chaves"></section>
+  <aside id="jsonPane" hidden>
+    <h2>Alterações pendentes</h2>
+    <pre id="jsonOps"></pre>
+    <h2 id="jsonFileTitle">Arquivo resultante</h2>
+    <pre id="jsonFile"></pre>
+  </aside>
+</main>
+<footer>
+  <span id="status"></span>
+  <span id="refInfo"></span>
+  <button id="refresh" type="button">Atualizar referência</button>
+</footer>
+<script src="md.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
